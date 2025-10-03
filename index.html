@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jexpedition - Registro de Aventuras</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Registro de Aventuras</h1>
+
+    <form id="aventuraForm">
+      <label>Ciudad</label>
+      <input type="text" name="ciudad" required>
+
+      <label>Tipo</label>
+      <select name="tipo" required>
+        <option value="">Selecciona</option>
+        <option value="Tour">Tour</option>
+        <option value="Pasadía">Pasadía</option>
+        <option value="Viaje">Viaje</option>
+        <option value="Vida nocturna">Vida nocturna</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label>Otro tipo</label>
+      <input type="text" name="otroTipo">
+
+      <label>Nombre en Español</label>
+      <input type="text" name="nombreAventura" required>
+
+      <label>Nombre en Inglés</label>
+      <input type="text" name="nombreAventuraIngles">
+
+      <label>Precio Base (COP)</label>
+      <input type="number" name="precio" required>
+
+      <label>Comisión (%)</label>
+      <select name="porcentaje" required>
+        <option value="">Selecciona</option>
+        <option value="40">40%</option>
+        <option value="45">45%</option>
+        <option value="50">50%</option>
+      </select>
+
+      <label>Precio de Venta</label>
+      <input type="text" name="precioVenta">
+
+      <label>Ganancia Jexpedition</label>
+      <input type="text" name="gananciaJexpedition">
+
+      <label>Descripción</label>
+      <textarea name="descripcion" required></textarea>
+
+      <label>Incluye</label>
+      <textarea name="incluye" required></textarea>
+
+      <label>Destacados</label>
+      <textarea name="destacados"></textarea>
+
+      <label>Restricciones</label>
+      <textarea name="restringidos"></textarea>
+
+      <label>Agencia</label>
+      <input type="text" name="agencia" required>
+
+      <label>Tipo Identificación</label>
+      <select name="tipoIdentificacion" required>
+        <option value="CC">Cédula</option>
+        <option value="CE">Extranjería</option>
+        <option value="PAS">Pasaporte</option>
+        <option value="NIT">NIT</option>
+      </select>
+
+      <label>Número Identificación</label>
+      <input type="text" name="numeroIdentificacion" required>
+
+      <label>Teléfono</label>
+      <input type="tel" name="telefonoCompleto" required>
+
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+
+
+  <script src="app.js"></script>
+</body>
+</html>
