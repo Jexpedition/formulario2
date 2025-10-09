@@ -1,91 +1,176 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jexpedition - Registro de Aventuras</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-  <div class="container">
-    <h1>Registro de Aventuras</h1>
-
-    <form id="aventuraForm">
-      <label>Ciudad</label>
-      <input type="text" name="ciudad" required>
-
-      <label>Tipo</label>
-      <select name="tipo" required>
-        <option value="">Selecciona</option>
-        <option value="Tour">Tour</option>
-        <option value="Pasadía">Pasadía</option>
-        <option value="Viaje">Viaje</option>
-        <option value="Vida nocturna">Vida nocturna</option>
-        <option value="Otro">Otro</option>
-      </select>
-
-      <label>Otro tipo</label>
-      <input type="text" name="otroTipo">
-
-      <label>Nombre en Español</label>
-      <input type="text" name="nombreAventura" required>
-
-      <label>Nombre en Inglés</label>
-      <input type="text" name="nombreAventuraIngles">
-
-      <label>Precio Base (COP)</label>
-      <input type="number" name="precio" required>
-
-      <label>Comisión (%)</label>
-      <select name="porcentaje" required>
-        <option value="">Selecciona</option>
-        <option value="40">40%</option>
-        <option value="45">45%</option>
-        <option value="50">50%</option>
-      </select>
-
-      <label>Precio de Venta</label>
-      <input type="text" name="precioVenta">
-
-      <label>Ganancia Jexpedition</label>
-      <input type="text" name="gananciaJexpedition">
-
-      <label>Descripción</label>
-      <textarea name="descripcion" required></textarea>
-
-      <label>Incluye</label>
-      <textarea name="incluye" required></textarea>
-
-      <label>Destacados</label>
-      <textarea name="destacados"></textarea>
-
-      <label>Restricciones</label>
-      <textarea name="restringidos"></textarea>
-
-      <label>Agencia</label>
-      <input type="text" name="agencia" required>
-
-      <label>Tipo Identificación</label>
-      <select name="tipoIdentificacion" required>
-        <option value="CC">Cédula</option>
-        <option value="CE">Extranjería</option>
-        <option value="PAS">Pasaporte</option>
-        <option value="NIT">NIT</option>
-      </select>
-
-      <label>Número Identificación</label>
-      <input type="text" name="numeroIdentificacion" required>
-
-      <label>Teléfono</label>
-      <input type="tel" name="telefonoCompleto" required>
-
-      <button type="submit">Enviar</button>
-    </form>
-  </div>
-
-
-
-  <script src="app.js"></script>
-</body>
-</html>
+<!DOCTYPE html>  
+<html lang="es">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Jexpedition - Registro de Aventuras</title>  
+  <link rel="stylesheet" href="style.css">  
+</head>  
+<body>  
+  <div class="header">  
+    <div class="header-content">  
+      <h1 class="main-title">Jexpedition</h1>  
+      <p class="subtitle">Sistema de Registro de Aventuras</p>  
+    </div>  
+  </div>  
+  
+  <div class="container">  
+    <h2 class="form-title">Registro de Nueva Aventura</h2>  
+      
+    <div id="successMessage" class="success-message">  
+      ✅ ¡Aventura registrada exitosamente!  
+    </div>  
+      
+    <div id="errorMessage" class="error-message">  
+      ❌ Error al enviar los datos. Por favor, intenta nuevamente.  
+    </div>  
+  
+    <form id="aventuraForm">  
+      <div class="form-row">  
+        <div class="form-group">  
+          <label>🏙️ Ciudad</label>  
+          <input type="text" name="ciudad" placeholder="Ej: Bogotá, Medellín, Cartagena..." required>  
+          <span class="help-text">Ingresa la ciudad donde se realizará la aventura</span>  
+        </div>  
+          
+        <div class="form-group">  
+          <label>🎯 Tipo</label>  
+          <select name="tipo" required>  
+            <option value="">Selecciona el tipo de aventura</option>  
+            <option value="Tour">Tour</option>  
+            <option value="Pasadía">Pasadía</option>  
+            <option value="Viaje">Viaje</option>  
+            <option value="Vida nocturna">Vida nocturna</option>  
+            <option value="Otro">Otro</option>  
+          </select>  
+          <span class="help-text">Categoría que mejor describe tu aventura</span>  
+        </div>  
+      </div>  
+  
+      <div class="form-group" id="otroTipoGroup" style="display: none;">  
+        <label>✏️ Otro tipo</label>  
+        <input type="text" name="otroTipo" placeholder="Especifica el tipo de aventura">  
+        <span class="help-text">Describe el tipo de aventura si no está en las opciones anteriores</span>  
+      </div>  
+  
+      <div class="form-row">  
+        <div class="form-group">  
+          <label>🇪🇸 Nombre en Español</label>  
+          <input type="text" name="nombreAventura" placeholder="Ej: Tour por el Centro Histórico" required>  
+          <span class="help-text">Nombre atractivo y descriptivo de la aventura</span>  
+        </div>  
+          
+        <div class="form-group">  
+          <label>🇺🇸 Nombre en Inglés</label>  
+          <input type="text" name="nombreAventuraIngles" placeholder="Ex: Historic Downtown Tour">  
+          <span class="help-text">Traducción del nombre para turistas internacionales</span>  
+        </div>  
+      </div>  
+  
+      <div class="form-row">  
+        <div class="form-group">  
+          <label>💰 Precio Base (COP)</label>  
+          <input type="number" name="precio" placeholder="150000" required>  
+          <span class="help-text">Precio que deseas recibir después de dar la comisión</span>  
+        </div>  
+          
+        <div class="form-group">  
+          <label>📊 Comisión (%)</label>  
+          <select name="porcentaje" required>  
+            <option value="">Selecciona el porcentaje</option>  
+            <option value="40">40%</option>  
+            <option value="45">45%</option>  
+            <option value="50">50%</option>  
+          </select>  
+          <span class="help-text">Porcentaje que darás a Jexpedition por la venta</span>  
+        </div>  
+      </div>  
+  
+      <div class="form-row">  
+        <div class="form-group">  
+          <label>🏷️ Precio de Venta</label>  
+          <input type="text" name="precioVenta" class="readonly" readonly placeholder="Se calcula automáticamente">  
+          <span class="help-text">Precio final que pagará el cliente</span>  
+        </div>  
+          
+        <div class="form-group">  
+          <label>💎 Ganancia Jexpedition</label>  
+          <input type="text" name="gananciaJexpedition" class="readonly" readonly placeholder="Se calcula automáticamente">  
+          <span class="help-text">Comisión que recibirá Jexpedition</span>  
+        </div>  
+      </div>  
+  
+      <div class="calculation-info">  
+        <h3>💡 ¿Cómo se calcula el precio de venta?</h3>  
+        <p>El precio de venta se calcula para que después de dar el porcentaje, te quede exactamente el precio base que ingresaste.</p>  
+        <div class="example" id="dynamicExample">  
+          <strong>Ejemplo:</strong> Ingresa un precio base y selecciona una comisión para ver el cálculo aquí.  
+        </div>  
+      </div>  
+  
+  
+  
+      <div class="form-group">  
+        <label>📝 Descripción</label>  
+        <textarea name="descripcion" required placeholder="Describe la aventura: qué harán, lugares que visitarán, duración, etc."></textarea>  
+        <span class="help-text">Descripción completa y atractiva de la experiencia que ofrecerás</span>  
+      </div>  
+  
+      <div class="form-group">  
+        <label>✅ Incluye</label>  
+        <textarea name="incluye" required placeholder="Ej: Transporte, guía, almuerzo, entradas, seguro..."></textarea>  
+        <span class="help-text">Lista detallada de todo lo que está incluido en el precio</span>  
+      </div>  
+  
+      <div class="form-group">  
+        <label>⭐ Destacados</label>  
+        <textarea name="destacados" placeholder="Ej: Vistas panorámicas, experiencia única, guía especializado..."></textarea>  
+        <span class="help-text">Aspectos únicos que hacen especial tu aventura (opcional)</span>  
+      </div>  
+  
+      <div class="form-group">  
+        <label>⚠️ Restricciones</label>  
+        <textarea name="restringidos" placeholder="Ej: Edad mínima, condición física, no apto para embarazadas..."></textarea>  
+        <span class="help-text">Limitaciones o requisitos importantes que deben conocer los clientes (opcional)</span>  
+      </div>  
+  
+      <div class="form-group">  
+        <label>🏢 Agencia</label>  
+        <input type="text" name="agencia" placeholder="Nombre de tu agencia o empresa" required>  
+        <span class="help-text">Nombre comercial de tu empresa o agencia de turismo</span>  
+      </div>  
+  
+      <div class="form-row">  
+        <div class="form-group">  
+          <label>🆔 Tipo Identificación</label>  
+          <select name="tipoIdentificacion" required>  
+            <option value="CC">Cédula</option>  
+            <option value="CE">Extranjería</option>  
+            <option value="PAS">Pasaporte</option>  
+            <option value="NIT">NIT</option>  
+          </select>  
+          <span class="help-text">Tipo de documento de identificación</span>  
+        </div>  
+          
+        <div class="form-group">  
+          <label>🔢 Número Identificación</label>  
+          <input type="text" name="numeroIdentificacion" placeholder="123456789" required>  
+          <span class="help-text">Número del documento sin puntos ni espacios</span>  
+        </div>  
+      </div>  
+  
+      <div class="form-group">  
+        <label>📞 Teléfono</label>  
+        <input type="tel" name="telefonoCompleto" placeholder="+57 300 123 4567" required>  
+        <span class="help-text">Número de contacto con código de país</span>  
+      </div>  
+  
+      <button type="submit" id="submitBtn">  
+        Registrar Aventura  
+      </button>  
+    </form>  
+  </div>  
+  
+  <script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98b3595065e53ee6',t:'MTc1OTkwMjUwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>  
+</html>  
